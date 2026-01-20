@@ -1,0 +1,33 @@
+[
+  {
+    "id": 1,
+    "code": "PRJ-2024-001",
+    "name": "Burj Khalifa Cleaning",
+    "client": "Emaar",
+    "industry": "Real Estate",
+    "value": 5000000,
+    "score": 85.5,
+    "decision": "Bid",
+    "salesRep": "Amine Boukhris",
+    "submittedDate": "2024-01-15",
+    "scope": {
+      "cleaning": 100,
+      "maintenance": 0,
+      "security": 0,
+      "landscaping": 0,
+      "laundry": 0,
+      "supportServices": 0,
+      "others": 0
+    },
+    "details": {
+      "salesRep": "Amine Boukhris",
+      "emirate": "Dubai",
+      "contractDuration": "12 Months",
+      "deadlineDate": "2024-02-01"
+    },
+    "status": "Approved",
+    "reviewDecision": "Approved",
+    "changeRequests": [],
+    "addedToTVDashboard": true
+  }
+]
