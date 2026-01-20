@@ -3084,12 +3084,20 @@
                     // Update hidden input
                     document.getElementById(criterionId).value = score;
 
+                    // Helper to determine section from ID
+                    let sectionKey = '';
+                    if (criterionId.startsWith('co')) sectionKey = 'commercial';
+                    else if (criterionId.startsWith('c')) sectionKey = 'customer';
+                    else if (criterionId.startsWith('s')) sectionKey = 'strategy';
+                    else if (criterionId.startsWith('f')) sectionKey = 'finance';
+                    else if (criterionId.startsWith('o')) sectionKey = 'operation';
+
                     // Update display
-                    const optionText = scorecardCriteria[criterionId.substring(0, 2)].find(c => c.id === criterionId).options[score - 1];
+                    const optionText = scorecardCriteria[sectionKey].find(c => c.id === criterionId).options[score - 1];
                     document.getElementById(`compact-selected-${criterionId}`).textContent = optionText;
 
                     // Update section score
-                    updateSectionScore(criterionId.substring(0, 2));
+                    updateSectionScore(sectionKey);
 
                     // Recalculate scores if we're on decision tab
                     if (document.getElementById('scorecard').classList.contains('active')) {
@@ -3367,7 +3375,7 @@
             try {
                 if (isEditing && editingId) {
                     // Update existing project
-                    const projectIndex = projects.findIndex(p => p.id === parseInt(editingId));
+                    const projectIndex = projects.findIndex(p => p.id === editingId);
                     if (projectIndex !== -1) {
                         // Preserve some original data - Firestore project IDs are strings now
                         projectData.id = editingId;
@@ -3432,10 +3440,10 @@
             try {
                 if (isEditing && editingId) {
                     // Update existing project
-                    const projectIndex = projects.findIndex(p => p.id === parseInt(editingId));
+                    const projectIndex = projects.findIndex(p => p.id === editingId);
                     if (projectIndex !== -1) {
                         // Preserve some original data
-                        projectData.id = parseInt(editingId);
+                        projectData.id = editingId;
                         projectData.submittedBy = projects[projectIndex].submittedBy || document.getElementById('sales-rep').value;
                         projectData.submittedDate = new Date().toISOString().split('T')[0]; // Update submission date
 
@@ -3642,28 +3650,28 @@
             // Add event listeners to buttons
             document.querySelectorAll('.view-btn').forEach(btn => {
                 btn.addEventListener('click', function () {
-                    const projectId = parseInt(this.getAttribute('data-id'));
+                    const projectId = this.getAttribute('data-id');
                     viewProjectDetails(projectId);
                 });
             });
 
             document.querySelectorAll('.edit-btn').forEach(btn => {
                 btn.addEventListener('click', function () {
-                    const projectId = parseInt(this.getAttribute('data-id'));
+                    const projectId = this.getAttribute('data-id');
                     editProject(projectId);
                 });
             });
 
             document.querySelectorAll('.resubmit-btn').forEach(btn => {
                 btn.addEventListener('click', function () {
-                    const projectId = parseInt(this.getAttribute('data-id'));
+                    const projectId = this.getAttribute('data-id');
                     editProject(projectId);
                 });
             });
 
             document.querySelectorAll('.delete-btn').forEach(btn => {
                 btn.addEventListener('click', function () {
-                    const projectId = parseInt(this.getAttribute('data-id'));
+                    const projectId = this.getAttribute('data-id');
                     deleteProject(projectId);
                 });
             });
@@ -3798,28 +3806,28 @@
             // Add event listeners
             document.querySelectorAll('.view-btn').forEach(btn => {
                 btn.addEventListener('click', function () {
-                    const projectId = parseInt(this.getAttribute('data-id'));
+                    const projectId = this.getAttribute('data-id');
                     viewProjectDetails(projectId);
                 });
             });
 
             document.querySelectorAll('.view-comments-btn').forEach(btn => {
                 btn.addEventListener('click', function () {
-                    const projectId = parseInt(this.getAttribute('data-id'));
+                    const projectId = this.getAttribute('data-id');
                     viewChangeRequestComments(projectId);
                 });
             });
 
             document.querySelectorAll('.save-review-btn').forEach(btn => {
                 btn.addEventListener('click', function () {
-                    const projectId = parseInt(this.getAttribute('data-id'));
+                    const projectId = this.getAttribute('data-id');
                     saveReviewDecision(projectId);
                 });
             });
 
             document.querySelectorAll('.request-change-btn').forEach(btn => {
                 btn.addEventListener('click', function () {
-                    const projectId = parseInt(this.getAttribute('data-id'));
+                    const projectId = this.getAttribute('data-id');
                     openChangeRequestModal(projectId);
                 });
             });
